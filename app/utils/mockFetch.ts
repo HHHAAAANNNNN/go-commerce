@@ -3,7 +3,7 @@
 // No backend needed — all data comes from mockData.ts.
 
 import {
-  MOCK_USER, MOCK_TOKEN, MOCK_PRODUCTS, MOCK_ORDERS,
+  MOCK_USER, MOCK_ADMIN, MOCK_TOKEN, MOCK_PRODUCTS, MOCK_ORDERS,
   MOCK_ORDER_DETAILS, MOCK_CART, MOCK_VOUCHERS, MOCK_DASHBOARD,
 } from "./mockData";
 
@@ -43,7 +43,13 @@ export function mockFetch(url: string, options: RequestInit = {}): Promise<Respo
 
   // ── Auth ──────────────────────────────────────────────────────────────────
   if (path === "/api/auth/login" && method === "POST") {
-    return ok({ user: MOCK_USER, token: MOCK_TOKEN }, "Login successful");
+    let email = "";
+    try {
+      const parsed = JSON.parse((options.body as string) || "{}");
+      email = String(parsed.email || "").toLowerCase();
+    } catch { /* ignore */ }
+    const user = email.includes("admin") ? MOCK_ADMIN : MOCK_USER;
+    return ok({ user, token: MOCK_TOKEN }, "Login successful");
   }
   if (path === "/api/auth/register" && method === "POST") {
     return ok({ user: MOCK_USER, token: MOCK_TOKEN }, "Registration successful");

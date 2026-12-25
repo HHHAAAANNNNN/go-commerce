@@ -1,7 +1,7 @@
 import { mockFetch } from "./mockFetch";
 
-/** True when NEXT_PUBLIC_DEMO_MODE=true (Vercel demo deployment, no backend needed) */
-export const DEMO_MODE = false;
+/** True by default for demo mode; set NEXT_PUBLIC_DEMO_MODE=false to use real backend */
+export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
 /**
  * Backend base URL.

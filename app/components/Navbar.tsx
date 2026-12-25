@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 interface NavbarProps {
   onLoginClick: () => void;
 }
 
 export default function Navbar({ onLoginClick }: NavbarProps) {
+  const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -37,6 +39,8 @@ export default function Navbar({ onLoginClick }: NavbarProps) {
         top: offsetTop,
         behavior: "smooth",
       });
+    } else {
+      router.push(id === "hero" ? "/" : `/#${id}`);
     }
   };
 

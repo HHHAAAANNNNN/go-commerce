@@ -14,6 +14,19 @@ export const MOCK_USER = {
   created_at: "2025-01-15T08:00:00Z",
 };
 
+export const MOCK_ADMIN = {
+  id: 2,
+  full_name: "Demo Admin",
+  email: "admin@gocommerce.app",
+  phone: "081299998888",
+  balance: 100000000,
+  total_spent: 0,
+  is_member: true,
+  role: "admin",
+  avatar_url: "",
+  created_at: "2025-01-10T08:00:00Z",
+};
+
 export const MOCK_TOKEN = "demo-jwt-token-not-real";
 
 // ─── Products ────────────────────────────────────────────────────────────────

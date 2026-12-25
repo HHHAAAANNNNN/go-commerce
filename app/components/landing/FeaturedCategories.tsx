@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { BACKEND, getImageUrl } from "../../utils/api";
+import { BACKEND, getImageUrl, publicFetch } from "../../utils/api";
 import { CartItem } from "../CartModal";
 
 interface Product {
@@ -268,7 +268,7 @@ export default function FeaturedCategories({
       try {
         let BACKEND = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
         if (BACKEND.endsWith("/api")) BACKEND = BACKEND.slice(0, -4);
-        const res = await fetch(`${BACKEND}/api/products`);
+        const res = await publicFetch(`${BACKEND}/api/products`);
         const json = await res.json();
         const all: Product[] = json.data ?? [];
 

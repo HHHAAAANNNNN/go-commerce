@@ -118,9 +118,12 @@ export default function AppNavbar({ onToggleSidebar }: AppNavbarProps) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <div className="text-lg md:text-xl font-bold bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent">
+          <Link
+            href="/"
+            className="text-lg md:text-xl font-bold bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+          >
             [Logo Ipsum]
-          </div>
+          </Link>
         </div>
 
         {/* Center: Page Title — hidden on small mobile */}
